@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "QDL-CMFD: a Quality-independent and Deep Learning-based Copy-Move image Forgery Detection method"
+message: "If you use this software or any resources from this repository, please cite the paper below."
+type: software
+authors:
+  - given-names: Mehrad
+    family-names: Aria
+    email: mehrad.aria@shirazu.ac.ir
+  - given-names: Mahdi
+    family-names: Hashemzadeh
+  - given-names: Nacer
+    family-names: Farajzadeh
+repository-code: "https://github.com/MehradAria/QDL-CMFD"
+doi: 10.1016/j.neucom.2022.09.017
+preferred-citation:
+  type: article
+  title: "QDL-CMFD: a Quality-independent and Deep Learning-based Copy-Move image Forgery Detection method"
+  authors:
+    - given-names: Mehrad
+      family-names: Aria
+    - given-names: Mahdi
+      family-names: Hashemzadeh
+    - given-names: Nacer
+      family-names: Farajzadeh
+  journal: Neurocomputing
+  volume: 511
+  start: 213
+  end: 236
+  year: 2022
+  doi: 10.1016/j.neucom.2022.09.017
