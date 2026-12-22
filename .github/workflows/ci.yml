@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies (CPU)
+        run: |
+          uv pip install --system --extra-index-url https://download.pytorch.org/whl/cpu -e ".[sr,cmfd,dev]"
+
+      - name: Lint and format check
+        run: |
+          ruff check src tests OSRGAN/OSRGAN.py
+          ruff format --check src tests OSRGAN/OSRGAN.py
+
+      - name: Run tests
+        run: pytest -v

@@ -1,0 +1,84 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qdl-cmfd"
+version = "2.0.0"
+description = "QDL-CMFD: Quality-independent and Deep Learning-based Copy-Move Image Forgery Detection."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Mehrad Aria" },
+    { name = "Mahdi Hashemzadeh" },
+    { name = "Nacer Farajzadeh" },
+]
+keywords = [
+    "copy-move forgery detection",
+    "image forensics",
+    "BRISQUE",
+    "super-resolution",
+    "OSRGAN",
+    "deep learning",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pillow>=10.0",
+    "opencv-python-headless>=4.8",
+    "scikit-image>=0.22",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+sr = ["torch>=2.1"]
+cmfd = ["tensorflow>=2.16"]
+all = ["qdl-cmfd[sr,cmfd]"]
+notebook = ["jupyterlab>=4.0", "ipykernel>=6.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+qdl-brisque = "qdl_cmfd.cli:brisque_main"
+qdl-osrgan = "qdl_cmfd.cli:osrgan_main"
+qdl-cmfd = "qdl_cmfd.cli:cmfd_main"
+qdl-detect = "qdl_cmfd.cli:detect_main"
+qdl-train = "qdl_cmfd.cli:train_main"
+
+[project.urls]
+Repository = "https://github.com/MehradAria/QDL-CMFD"
+Paper = "https://doi.org/10.1016/j.neucom.2022.09.017"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qdl_cmfd"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["qdl_cmfd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: marks tests that load large neural networks or run heavy compute",
+    "torch: marks tests requiring PyTorch",
+    "tf: marks tests requiring TensorFlow",
+]
